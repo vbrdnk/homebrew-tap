@@ -3,7 +3,7 @@ cask "tmx" do
   name "tmx"
   desc "A tmux session manager with fzf integration"
   homepage "https://github.com/vbrdnk/tmx"
-  version "1.0.2"
+  version "1.0.3"
 
   livecheck do
     skip "Auto-generated on release."
@@ -18,29 +18,36 @@ cask "tmx" do
   on_macos do
     on_intel do
       url "https://github.com/vbrdnk/tmx/releases/download/v#{version}/tmx_darwin_amd64.tar.gz"
-      sha256 "64e4ac98d893f705147e22751c8928918b20fc593be1db1cca92075c8f08c4ce"
+      sha256 "e53c50831e970ea99c3e396ee4f97b897f3dec1c664f0fc353f7030a88b66b11"
     end
     on_arm do
       url "https://github.com/vbrdnk/tmx/releases/download/v#{version}/tmx_darwin_arm64.tar.gz"
-      sha256 "b3deb110d635c05a2b8aff983776cbb75fc211110b9da6f607ad5e32418493f1"
+      sha256 "aab78f8e8c8acb8b42e28970c876ea11dacf61e9271fc206b9b61ccdf20a0f8e"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/vbrdnk/tmx/releases/download/v#{version}/tmx_linux_amd64.tar.gz"
-      sha256 "0ca29cbfdbbcd0ca6511734dc788eaf11315cd581cbe4ef3512e4feedabfb1be"
+      sha256 "23b307c80919f2e6e51b356b3279595652c01989eb527c691d496f2dc8712d2a"
     end
     on_arm do
       url "https://github.com/vbrdnk/tmx/releases/download/v#{version}/tmx_linux_arm64.tar.gz"
-      sha256 "6ddc9fa28fc2572159bd62ccee437ea92675d98b70cfa133bcb83f13f211f008"
+      sha256 "fe2f23f61d1c22dc8eda40f2849f38082c3adabd621d231755d857597cfae019"
     end
+  end
+
+  postflight do
+    system_command "/usr/bin/xattr", args: ["-c", "#{staged_path}/tmx"]
   end
 
   caveats do
     "tmx requires tmux and fzf (installed as dependencies)."
     "For enhanced functionality, optionally install fd and zoxide:"
     "  brew install fd zoxide"
+    ""
+    "On macOS, if you encounter a Gatekeeper warning, run:"
+    "  xattr -c $(which tmx)"
   end
 
   # No zap stanza required
