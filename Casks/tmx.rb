@@ -3,7 +3,7 @@ cask "tmx" do
   name "tmx"
   desc "A tmux session manager with fzf integration"
   homepage "https://github.com/vbrdnk/tmx"
-  version "1.1.0"
+  version "2.0.0"
 
   livecheck do
     skip "Auto-generated on release."
@@ -18,22 +18,22 @@ cask "tmx" do
   on_macos do
     on_intel do
       url "https://github.com/vbrdnk/tmx/releases/download/v#{version}/tmx_darwin_amd64.tar.gz"
-      sha256 "d13bd18046b48f2269814e946dcb0e8b540b66d06f62001d039e3b47fb50a5bb"
+      sha256 "e047ea7e65357a2162acaef035b04e9bedf07ad25942d6c48c5ebaf0b90d8445"
     end
     on_arm do
       url "https://github.com/vbrdnk/tmx/releases/download/v#{version}/tmx_darwin_arm64.tar.gz"
-      sha256 "13c0256dfb4fc98458b2e914d8efc3d89d025eda097c31cb48c931ab11fd0092"
+      sha256 "aca50d7d54d6ec5250443180302faece67f4635e36106cdda4558076a0ef32ef"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/vbrdnk/tmx/releases/download/v#{version}/tmx_linux_amd64.tar.gz"
-      sha256 "5532f1976a39b57dc3e23687cfd50e5e55a5a21909de513776f16d76c7a7000e"
+      sha256 "8300646df5c442bd61dd7604d66739b9fa55efcce250e105a5be0b041dda2328"
     end
     on_arm do
       url "https://github.com/vbrdnk/tmx/releases/download/v#{version}/tmx_linux_arm64.tar.gz"
-      sha256 "93c1a619b642ebc332f6aa1ab2a09b908d32be54a667cbbbc46e642c1f05a664"
+      sha256 "329c0cab0ba2cffab2f7559f948ca290ff904ba749ec7e8e85c06f0150ad2450"
     end
   end
 
